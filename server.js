@@ -134,6 +134,9 @@ Return ONLY the image generation prompt, nothing else.`
   }
 });
 
+// ── GET /webhook/mercadopago (verificação do MP) ────────────────
+app.get('/webhook/mercadopago', (req, res) => res.sendStatus(200));
+
 // ── POST /webhook/mercadopago ─────────────────────────────────
 app.post('/webhook/mercadopago', async (req, res) => {
   try {
@@ -188,6 +191,9 @@ app.get('/history', auth, async (req, res) => {
   if (error) return res.status(500).json({ error: error.message });
   res.json(data);
 });
+
+// ── GET / (health check) ────────────────────────────────────
+app.get('/', (req, res) => res.json({ status: 'ok', service: 'Arte do Jogador API' }));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
